@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Variables d'environnement (JAMAIS sur GitHub)
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+
+# Logs / OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
