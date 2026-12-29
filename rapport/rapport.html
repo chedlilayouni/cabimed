@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport CabiMed</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm; }
+  body { font: 10.5pt/1.5 'Segoe UI', Arial, sans-serif; color: #1e293b; }
+  header { border-bottom: 3px solid #0d9488; padding-bottom: 12px; margin-bottom: 18px; }
+  header p { margin: 2px 0; color: #475569; }
+  h1 { font-size: 22pt; margin: 6px 0; color: #0f766e; }
+  h2 { font-size: 14pt; color: #0f766e; margin: 22px 0 8px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0fdfa; }
+  tr, figure { break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  ul { margin: 4px 0; padding-left: 20px; }
+  figure { margin: 12px 0; text-align: center; }
+  figure img { width: 88%; border: 1px solid #cbd5e1; }
+  figcaption { font-size: 9pt; color: #475569; margin-top: 4px; }
+  .flux { display: flex; align-items: stretch; gap: 6px; margin: 10px 0; }
+  .flux div { flex: 1; border: 1px solid #0d9488; padding: 8px; text-align: center; font-size: 9.5pt; }
+  .flux span { align-self: center; color: #0d9488; font-size: 14pt; }
+</style>
+</head>
+<body>
+<header>
+  <p>École Polytechnique de Sousse — Département Informatique</p>
+  <h1>CabiMed : gestion d'un cabinet médical</h1>
+  <p>Rapport de projet, cours MERN Stack — Année universitaire 2025–2026</p>
+  <p>Étudiant : Chedli Layouni &nbsp;|&nbsp; Enseignant : Dr. Abdelweheb GUEDDES</p>
+</header>
+
+<h2>1. Présentation</h2>
+<p>CabiMed est une application web pour un cabinet médical. Le patient réserve ses rendez-vous en ligne et consulte son dossier, ses comptes-rendus et ses ordonnances. L'administrateur gère les médecins, les patients, les rendez-vous et les consultations, et suit l'activité sur un tableau de bord.</p>
+<table>
+  <tr><th>Livrable</th><th>Lien</th></tr>
+  <tr><td>Code source</td><td>https://github.com/chedlilayouni/cabimed</td></tr>
+  <tr><td>Site (Vercel)</td><td><!--FRONT-->à compléter après le déploiement<!--/FRONT--></td></tr>
+  <tr><td>API (Render)</td><td><!--API-->à compléter après le déploiement<!--/API--></td></tr>
+</table>
+
+<h2>2. Architecture</h2>
+<div class="flux">
+  <div><b>React + Vite</b><br>Interface, routage, session<br><i>Vercel</i></div><span>⇄</span>
+  <div><b>Express + Node.js</b><br>API REST, JWT, règles métier<br><i>Render</i></div><span>⇄</span>
+  <div><b>MongoDB</b><br>5 collections, via Mongoose<br><i>Atlas (M0)</i></div>
+</div>
+<p><b>Back-end :</b> <code>routes/</code> définit les URL, <code>middlewares/</code> vérifie le jeton et le rôle, <code>controllers/</code> contient la logique et <code>models/</code> décrit les données.</p>
+<p><b>Front-end :</b> <code>api/</code> (Axios et intercepteurs), <code>context/</code> (état global), <code>hooks/</code>, <code>components/</code>, <code>layouts/</code> et <code>pages/</code>.</p>
+<p><b>Trajet d'une requête :</b> la page React appelle Axios ; l'intercepteur ajoute le jeton ; <code>protect</code> le vérifie ; <code>authorize</code> contrôle le rôle si la route est réservée ; le contrôleur interroge MongoDB et renvoie du JSON.</p>
+
+<h2>3. Les 5 modèles</h2>
+<table>
+  <tr><th>Modèle</th><th>Champs principaux</th><th>Relation</th></tr>
+  <tr><td><b>User</b></td><td>nom, email, password (haché), role, medecins[]</td><td>N:N avec Medecin</td></tr>
+  <tr><td><b>DossierMedical</b></td><td>patient, dateNaissance, groupeSanguin, poids, taille, allergies[], antecedents</td><td>1:1 avec User</td></tr>
+  <tr><td><b>Medecin</b></td><td>nom, specialite, experience, disponible, patients[]</td><td>N:N avec User</td></tr>
+  <tr><td><b>RendezVous</b></td><td>patient, medecin, date, motif, statut</td><td>1:N depuis User et depuis Medecin</td></tr>
+  <tr><td><b>Consultation</b></td><td>rendezVous, patient, medecin, diagnostic, ordonnance[], tarif</td><td>Une au maximum par rendez-vous</td></tr>
+</table>
+<p><b>Relation Many-to-Many :</b> <code>Medecin.patients</code> et <code>User.medecins</code> sont deux tableaux d'ObjectId avec <code>ref</code>. La réservation d'un rendez-vous met à jour les deux côtés avec <code>$addToSet</code>, qui évite les doublons. Les contrôleurs chargent ensuite les données liées avec <code>.populate()</code>.</p>
+
+<h2>4. Sécurité</h2>
+<ul>
+  <li>Mots de passe hachés avec bcrypt (paquet <code>bcryptjs</code>) avant l'enregistrement.</li>
+  <li>Jeton JWT signé, valable 7 jours, envoyé dans l'en-tête <code>Authorization: Bearer</code>.</li>
+  <li>Middleware <code>protect</code> pour les routes privées et <code>authorize('admin')</code> pour les routes d'administration.</li>
+  <li>Le rôle envoyé à l'inscription est ignoré : un visiteur ne peut pas se créer un compte admin.</li>
+  <li>Un patient n'accède qu'à ses propres rendez-vous, consultations et dossier.</li>
+  <li>Les secrets sont dans des variables d'environnement ; aucun fichier <code>.env</code> n'est sur Git.</li>
+</ul>
+
+<h2>5. Techniques React utilisées</h2>
+<ul>
+  <li>Composants réutilisables, props, listes avec <code>key</code> et affichage conditionnel.</li>
+  <li><code>useState</code>, <code>useEffect</code>, <code>useMemo</code>, <code>useCallback</code> et hooks personnalisés (<code>useFetch</code>, <code>useCountUp</code>).</li>
+  <li>Routes imbriquées et routes protégées selon le rôle, avec React Router.</li>
+  <li>État global avec la Context API (<code>AuthContext</code>, <code>ToastContext</code>).</li>
+  <li>Formulaires contrôlés, dont une ordonnance avec un nombre variable de lignes.</li>
+  <li>Intercepteurs Axios : ajout du jeton et déconnexion automatique sur une erreur 401.</li>
+</ul>
+
+<h2>6. Fonctionnalités principales</h2>
+<figure><img src="captures/accueil.jpg" alt="Page d'accueil"><figcaption>Figure 1 — Page d'accueil</figcaption></figure>
+<figure><img src="captures/dashboard-admin.jpg" alt="Tableau de bord administrateur"><figcaption>Figure 2 — Tableau de bord administrateur : statistiques et graphiques</figcaption></figure>
+<figure><img src="captures/rendezvous.jpg" alt="Gestion des rendez-vous"><figcaption>Figure 3 — Gestion des rendez-vous, avec filtres par statut</figcaption></figure>
+<figure><img src="captures/medecins.jpg" alt="Gestion des médecins"><figcaption>Figure 4 — Gestion des médecins et de leurs patients (Many-to-Many)</figcaption></figure>
+<figure><img src="captures/consultations.jpg" alt="Consultations"><figcaption>Figure 5 — Consultations et ordonnances</figcaption></figure>
+<figure><img src="captures/espace-patient.jpg" alt="Espace patient"><figcaption>Figure 6 — Espace patient</figcaption></figure>
+
+<h2>7. Tests</h2>
+<p>Un script vérifie automatiquement 35 cas sur l'API : inscription, connexion, jeton absent ou invalide, contrôle des rôles, CRUD, relation Many-to-Many, créneau déjà réservé et codes HTTP. Les 35 cas réussissent. Les parcours principaux ont aussi été vérifiés dans le navigateur, sur ordinateur et en format téléphone.</p>
+
+<h2>8. Limites et améliorations possibles</h2>
+<ul>
+  <li>Deux rendez-vous ne peuvent pas avoir exactement la même heure chez un médecin, mais la durée des consultations n'est pas prise en compte.</li>
+  <li>Le contrôle du créneau se fait à la création, pas quand l'administrateur modifie la date via l'API.</li>
+  <li>Améliorations : rappels par email, compte dédié aux médecins, export de l'ordonnance en PDF.</li>
+</ul>
+</body>
+</html>
