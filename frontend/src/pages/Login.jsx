@@ -34,9 +34,6 @@ const Login = () => {
     }
   };
 
-  // Remplit le formulaire avec un compte de démonstration
-  const demo = (email, password) => setForm({ email, password });
-
   return (
     <div className="auth-page">
       <AuthSide />
@@ -70,14 +67,6 @@ const Login = () => {
           <p className="auth-switch">
             Pas encore de compte ? <Link to="/register">Créer un compte</Link>
           </p>
-
-          <div className="demo-box">
-            <b>Comptes de démonstration :</b>
-            <br />
-            Admin : <button type="button" onClick={() => demo('admin@cabimed.tn', 'admin123')}>admin@cabimed.tn</button>
-            <br />
-            Patient : <button type="button" onClick={() => demo('amira@cabimed.tn', 'patient123')}>amira@cabimed.tn</button>
-          </div>
         </form>
       </div>
     </div>

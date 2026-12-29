@@ -78,7 +78,7 @@ cp .env.example .env
 npm run dev               # http://localhost:5173
 ```
 
-**Comptes de démonstration** (créés par `npm run seed`) :
+**Comptes de démonstration** (base locale uniquement, créés par `npm run seed` ; le mot de passe admin du site en ligne est différent) :
 
 | Rôle | Email | Mot de passe |
 |---|---|---|

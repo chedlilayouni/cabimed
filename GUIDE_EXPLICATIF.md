@@ -20,7 +20,7 @@ npm install
 npm run dev          # ouvre http://localhost:5173
 ```
 
-Comptes : **admin@cabimed.tn / admin123** et **amira@cabimed.tn / patient123**.
+Comptes : **admin@cabimed.tn / admin123** et **amira@cabimed.tn / patient123**. Le mot de passe admin du site en ligne est différent.
 Tests automatiques de l'API : `cd backend` puis `npm run test:api` → **35 tests, tous réussis**.
 
 ---
