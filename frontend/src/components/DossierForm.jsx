@@ -23,9 +23,10 @@ const DossierForm = ({ dossier, onSubmit, onCancel, saving }) => {
     e.preventDefault();
     onSubmit({
       ...form,
-      dateNaissance: form.dateNaissance || undefined,
-      poids: form.poids === '' ? undefined : Number(form.poids),
-      taille: form.taille === '' ? undefined : Number(form.taille),
+      // null (et non undefined) : un champ vidé est bien effacé dans la base
+      dateNaissance: form.dateNaissance || null,
+      poids: form.poids === '' ? null : Number(form.poids),
+      taille: form.taille === '' ? null : Number(form.taille),
       allergies: form.allergies.split(',').map((a) => a.trim()).filter(Boolean),
     });
   };
