@@ -1,0 +1,21 @@
+# Configuration Render (Blueprint) : décrit le service à créer
+services:
+  - type: web
+    name: cabimed-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_SECRET
+        generateValue: true # Render génère lui-même une valeur secrète
+      - key: MONGO_URI
+        sync: false # secret : à saisir dans Render, jamais dans Git
+      # CLIENT_URL (URL du site Vercel) est à ajouter dans Render après le déploiement du front
