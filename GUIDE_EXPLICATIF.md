@@ -363,8 +363,8 @@ R : Ça saute directement au middleware d'erreur (`errorHandler`), qui envoie un
 | CRUD complet + codes HTTP adaptés | ✅ | 200/201/400/401/403/404/409 |
 | Front React : 80 % des techniques | ✅ | voir tableau 3.2 |
 | `.gitignore` sans `.env` + README | ✅ | racine |
-| Atlas + Render + Vercel | ⏳ à faire avec tes comptes | section 4 |
-| Rapport synthétique | ⏳ à rédiger (architecture, 5 modèles, captures d'écran) | — |
+| Atlas + Render + Vercel | ✅ | https://cabimed-taupe.vercel.app et https://cabimed-api.onrender.com |
+| Rapport synthétique | ✅ | `rapport/Rapport_CabiMed.pdf` |
 
 Bon courage pour l'oral ! 💪 Relis chaque fichier en te demandant « pourquoi cette ligne existe ? ».
 Si tu ne sais pas répondre pour une ligne, c'est elle qu'il faut retravailler en priorité.

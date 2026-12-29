@@ -18,4 +18,5 @@ services:
         generateValue: true # Render génère lui-même une valeur secrète
       - key: MONGO_URI
         sync: false # secret : à saisir dans Render, jamais dans Git
-      # CLIENT_URL (URL du site Vercel) est à ajouter dans Render après le déploiement du front
+      - key: CLIENT_URL
+        value: https://cabimed-taupe.vercel.app # seul site autorisé par CORS

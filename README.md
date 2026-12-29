@@ -7,8 +7,8 @@ consultations avec ordonnances et tableau de bord administrateur.
 
 | | Lien |
 |---|---|
-| 🌐 Front-end (Vercel) | _à compléter après déploiement_ |
-| ⚙️ API (Render) | _à compléter après déploiement_ |
+| 🌐 Front-end (Vercel) | https://cabimed-taupe.vercel.app |
+| ⚙️ API (Render) | https://cabimed-api.onrender.com |
 
 ---
 
