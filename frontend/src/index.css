@@ -345,13 +345,13 @@ tbody tr:hover { background: #f8fafc; }
 /* Cartes médecins */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
 .doctor-card { display: flex; flex-direction: column; gap: 14px; position: relative; }
-.doctor-card .top { display: flex; gap: 14px; align-items: center; padding-right: 92px; }
+.doctor-card .top { display: flex; gap: 14px; align-items: center; }
 .doctor-card h3 { font-size: 1rem; }
 .doctor-card p { color: var(--muted); font-size: 0.86rem; }
 .doctor-card .infos { display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: var(--text-soft); }
 .doctor-card .infos span { display: flex; align-items: center; gap: 8px; }
 .doctor-card .footer-row { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
-.dispo { position: absolute; top: 18px; right: 18px; }
+.dispo { align-self: flex-end; margin-bottom: -6px; }
 .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--success); display: inline-block; animation: pulseRing 1.6s infinite; }
 
 /* Consultation / ordonnance */
@@ -437,4 +437,7 @@ tbody tr:hover { background: #f8fafc; }
   .form-row { grid-template-columns: 1fr; }
   .search input { width: 100%; }
   .welcome svg.deco { display: none; }
+  .welcome { flex-wrap: wrap; padding: 22px; }
+  .tabs { max-width: 100%; overflow-x: auto; }
+  .tab { white-space: nowrap; flex-shrink: 0; }
 }
